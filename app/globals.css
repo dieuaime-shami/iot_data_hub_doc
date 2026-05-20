@@ -1,0 +1,20 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  ::selection {
+    background: rgba(255, 114, 39, 0.25);
+    color: #f8fafc;
+  }
+}
+
+body > script[data-nextjs-dev-overlay],
+body > nextjs-portal,
+body > script[data-nextjs-dev-overlay] > nextjs-portal {
+  display: none !important;
+}
