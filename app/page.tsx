@@ -64,19 +64,20 @@ export default function Home() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#0f172a] text-slate-50 flex flex-col font-sans">
-       <header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-[#0f172a]/90 backdrop-blur-md">
+    <div className="w-full min-h-screen bg-gray-200 text-slate-50 flex flex-col font-sans">
+      
+      <header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-gray-200 backdrop-blur-md">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 grid place-items-center rounded bg-[#ff7227] text-slate-50 font-extrabold text-lg">D</div>
-            <span className="font-bold text-base text-slate-50 hidden sm:block">IoTDataHub Docs</span>
+            <span className="font-bold text-base text-slate-800 hidden sm:block">IoTDataHub Docs</span>
           </div>
           <div className="hidden md:flex flex-1 max-w-md relative items-center mx-4">
-            <input type="search" placeholder="Search documentation…" className="w-full py-1.5 pl-3 pr-14 rounded border border-slate-800 bg-[#0f172a] text-sm text-slate-50 placeholder:text-slate-300 focus:border-[#ff7227]" />
+            <input type="search" placeholder="Search documentation…" className="w-full py-1.5 pl-3 pr-14 rounded border border-slate-700  text-sm text-black placeholder:text-slate-800 focus:border-[#ff7f3a]" />
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <button onClick={() => handleSelectMenu("api-reference")} className="px-3 py-1.5 border border-slate-800 rounded text-xs font-medium text-slate-400 hover:text-slate-50 hover:bg-[#0f172a] cursor-pointer">Feedback</button>
-            <button onClick={() => handleSelectMenu("device-setup")} className="px-3 py-1.5 rounded text-xs font-medium text-slate-50 bg-[#ff7227] hover:bg-[#d34006] cursor-pointer">Learn</button>
+            <button onClick={() => handleSelectMenu("api-reference")} className="px-3 py-1.5 border border-slate-800 rounded text-xs font-medium text-slate-800 hover:text-slate-50 hover:bg-[#0f172a] cursor-pointer">Feedback</button>
+            <button onClick={() => handleSelectMenu("device-setup")} className="px-3 py-1.5 rounded text-xs font-medium text-slate-800 bg-[#ff8e51] hover:bg-[#d34006] cursor-pointer">Learn</button>
           </div>
         </div>
       </header>
@@ -107,11 +108,11 @@ export default function Home() {
 
       <div className="w-full max-w-[1440px] mx-auto flex flex-col md:flex-row flex-1">
         
-        <aside className="hidden md:block w-64 lg:w-72 border-r border-slate-800 bg-[#0f172a] md:sticky md:top-16 md:h-[calc(100vh-4rem)] overflow-y-auto px-4 py-8 lg:pl-8 lg:pr-4">
+        <aside className="hidden md:block w-64 lg:w-72 border-r border-slate-800 bg-gray-200 md:sticky md:top-16 md:h-[calc(100vh-4rem)] overflow-y-auto px-4 py-8 lg:pl-8 lg:pr-4">
           <div className="flex flex-col gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase text-[#ff7227] mb-0.5">Using IoTDataHub</p>
-              <p className="text-slate-300 text-xs m-0">Features & Ecosystem</p>
+              <p className="text-xs font-bold uppercase text-[#fc8c50] mb-0.5">Using IoTDataHub</p>
+              <p className="text-slate-800 text-sm m-0">Features & Ecosystem</p>
             </div>
             
             <nav className="flex flex-col gap-0.5">
@@ -119,7 +120,7 @@ export default function Home() {
                 <button 
                   key={item.id} 
                   onClick={() => setActive(item.id)} 
-                  className={`w-full block text-left px-3 py-1.5 rounded text-sm font-medium cursor-pointer ${active === item.id ? "bg-[#ff7227] text-slate-100 font-semibold" : "text-slate-400 hover:text-slate-50 hover:bg-[#0f172a]"}`}
+                  className={`w-full block text-left px-3 py-1.5 rounded text-sm font-medium cursor-pointer ${active === item.id ? "bg-[#ff965d] text-slate-800 font-semibold" : "text-black hover:text-slate-600 hover:border-1"}`}
                 >
                   {item.name}
                 </button>
@@ -134,11 +135,11 @@ export default function Home() {
             
          
             <div>
-              <span className="text-xs font-bold text-[#ff7227] uppercase">{currentPage.tagline}</span>
-              <h1 className="text-xl sm:text-2xl lg:text-4xl font-bold text-slate-100 m-0 mt-2 leading-tight">
+              <span className="text-sm font-bold text-[#fd9359] uppercase">{currentPage.tagline}</span>
+              <h1 className="text-xl sm:text-2xl lg:text-4xl font-bold text-slate-800 m-0 mt-2 leading-tight">
                 {currentPage.title}
               </h1>
-              <p className="text-slate-400 text-sm sm:text-base lg:text-lg m-0 mt-4 leading-relaxed font-light">
+              <p className="text-slate-600 text-sm sm:text-base lg:text-lg m-0 mt-4 leading-relaxed font-light">
                 {currentPage.description}
               </p>
             </div>
@@ -146,8 +147,8 @@ export default function Home() {
         
             {active === "overview" && (
               <div className="flex flex-wrap gap-3">
-                <button onClick={() => setActive("device-setup")} className="px-4 py-2 rounded text-xs sm:text-sm font-semibold text-slate-100 bg-[#ff7227] hover:bg-[#d34006] cursor-pointer">Getting Started Flow</button>
-                <button onClick={() => setActive("channels-&-routes")} className="px-4 py-2 rounded text-xs sm:text-sm font-semibold text-slate-400 border border-slate-800 bg-transparent hover:text-slate-50 hover:bg-[#0f172a] cursor-pointer">Explore Device Setup</button>
+                <button onClick={() => setActive("device-setup")} className="px-4 py-2 rounded text-xs sm:text-sm font-semibold text-slate-100 bg-[#ff935a] hover:bg-[#d34006] cursor-pointer">Getting Started Flow</button>
+                <button onClick={() => setActive("channels-&-routes")} className="px-4 py-2 rounded text-xs sm:text-sm font-semibold text-slate-600 border border-slate-800 bg-transparent hover:text-slate-50 hover:bg-[#0f172a] cursor-pointer">Explore Device Setup</button>
               </div>
             )}
 
@@ -155,14 +156,14 @@ export default function Home() {
             {currentPage.cards && (
               <div className="grid grid-cols-1 gap-4 mt-2">
                 {currentPage.cards.map((card, idx) => (
-                  <div key={idx} className="p-4 sm:p-5 rounded-lg border border-slate-800 bg-[#0f172a]">
+                  <div key={idx} className="p-4 sm:p-5 rounded-lg border border-slate-800 bg-gray-300">
                     {card.badge && (
-                      <span className="inline-block text-[10px] font-mono font-bold text-slate-400 border border-slate-800 px-1.5 py-0.5 rounded bg-[#0f172a] mb-2.5">
+                      <span className="inline-block text-sm font-mono font-bold text-slate-600 border border-slate-800 px-1.5 py-0.5 rounded bg-gray-300 mb-2.5">
                         {card.badge}
                       </span>
                     )}
-                    <h3 className="text-sm sm:text-base font-semibold text-slate-100 m-0 mb-1">{card.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-400 m-0 leading-relaxed">{card.desc}</p>
+                    <h3 className="text-sm sm:text-base font-semibold text-slate-800 m-0 mb-1">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 m-0 leading-relaxed">{card.desc}</p>
                   </div>
                 ))}
               </div>
@@ -170,10 +171,10 @@ export default function Home() {
 
          
             {currentPage.codeBlock && (
-              <div className="p-4 sm:p-5 rounded-lg border border-slate-800 bg-[#0f172a] mt-2 w-full overflow-hidden">
-                <h3 className="text-sm sm:text-base font-semibold text-slate-100 m-0 mb-1">Architecture Specifications</h3>
-                <p className="text-xs sm:text-sm text-slate-400 m-0 mb-3">Structured data payload example schema:</p>
-                <pre className="font-mono text-xs bg-[#111b2e] rounded-md p-3.5 sm:p-4 overflow-x-auto text-slate-100 border border-slate-800 shadow-inner leading-relaxed max-w-full">
+              <div className="p-4 sm:p-5 rounded-lg border border-slate-800 bg-gray-200 mt-2 w-full overflow-hidden">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-800 m-0 mb-1">Architecture Specifications</h3>
+                <p className="text-xs sm:text-sm text-slate-600 m-0 mb-3">Structured data payload example schema:</p>
+                <pre className="font-mono text-xs bg-gray-100 rounded-md p-3.5 sm:p-4 overflow-x-auto text-slate-800 border border-slate-800 shadow-inner leading-relaxed max-w-full">
                   {currentPage.codeBlock}
                 </pre>
               </div>
@@ -182,7 +183,6 @@ export default function Home() {
           </article>
         </main>
       </div>
-     
     </div>
   );
 }
