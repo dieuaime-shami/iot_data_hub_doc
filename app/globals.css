@@ -3,12 +3,12 @@
 @layer base {
   body {
     min-height: 100vh;
-    background-color: #0f172a;
+    background-color: #b5b7bc;
     color: #f8fafc;
   }
 
   ::selection {
-    background: rgba(255, 114, 39, 0.25);
+    background: rgba(244, 236, 236, 0.25);
     color: #f8fafc;
   }
 }
